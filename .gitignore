@@ -1,0 +1,7 @@
+*.pkg.tar.*
+__pycache__/
+*.pyc
+/pkg/
+/src/
+.ruff_cache/
+.mypy_cache/

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Burn Control
+GenericName=Disc burner
+GenericName[es]=Grabadora de discos
+Comment=Burn data, music and images to CD, DVD and Blu-ray
+Comment[es]=Graba datos, música e imágenes en CD, DVD y Blu-ray
+Exec=burn-control %f
+Icon=org.burncontrol.BurnControl
+Terminal=false
+Categories=AudioVideo;DiscBurning;GTK;
+Keywords=burn;cd;dvd;blu-ray;iso;disc;copy;nero;k3b;
+Keywords[es]=grabar;quemar;cd;dvd;blu-ray;iso;disco;copiar;nero;k3b;
+StartupNotify=true

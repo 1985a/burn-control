@@ -1,0 +1,35 @@
+#!/bin/sh
+# Lanzador. Comprueba lo imprescindible para abrir la ventana: si falta, la propia ventana no podría avisar.
+here=$(dirname "$(dirname "$(readlink -f "$0")")")
+lib=/usr/lib/burn-control
+[ -d "$here/burncontrol" ] && lib=$here
+[ -d "$here/lib/burn-control/burncontrol" ] && lib=$here/lib/burn-control
+
+tell() {   # enseña el mensaje con lo primero que haya en el equipo; el terminal siempre lo recibe
+    printf '%s\n' "$1" >&2
+    if command -v notify-send >/dev/null; then notify-send -u critical "Burn Control" "$1" && return; fi
+    if command -v zenity >/dev/null; then zenity --error --title "Burn Control" --text "$1" && return; fi
+    if command -v kdialog >/dev/null; then kdialog --title "Burn Control" --error "$1" && return; fi
+    if command -v swaynag >/dev/null; then swaynag -m "Burn Control: $1"; return; fi
+    if command -v xmessage >/dev/null; then xmessage "$1"; fi
+}
+
+case ${LC_ALL:-${LC_MESSAGES:-$LANG}} in
+    es*) need="Faltan programas para abrir Burn Control. Instálalos con:" ;;
+    *) need="Burn Control needs more software to start. Install it with:" ;;
+esac
+packages="python python-gobject python-cairo gtk4 libadwaita librsvg"
+
+if [ ! -x /usr/bin/python3 ] || ! /usr/bin/python3 -I - 2>/dev/null <<'PY'
+import cairo, gi
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+gi.require_foreign("cairo")
+from gi.repository import Adw
+raise SystemExit((Adw.get_major_version(), Adw.get_minor_version()) < (1, 6))
+PY
+then
+    tell "$need sudo pacman -Syu $packages"
+    exit 1
+fi
+exec /usr/bin/python3 -c 'import sys; sys.path[0] = sys.argv.pop(1); from burncontrol.app import main; sys.exit(main(sys.argv))' "$lib" "$@"

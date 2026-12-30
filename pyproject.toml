@@ -1,0 +1,24 @@
+# Configuración de ruff (análisis estático). Ejecutar: uvx ruff check .
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "PL", "RUF", "C4", "PIE", "RET", "S", "I", "BLE", "PERF", "ARG", "C901",
+          "PTH", "D100", "D101", "D102", "D103", "D105"]   # D: todo lleva una explicación
+ignore = [
+    "PLR0911", "PLR0913", "PLR0917", "PLR2004", "PLC0415",  # tamaño/estilo
+    "S603", "S607",                 # subprocess con lista de argumentos y sin shell: es lo correcto
+    "RUF001", "RUF002", "RUF003",   # textos en español con «–», «×» y «°» a propósito
+]
+
+[tool.ruff.lint.per-file-ignores]
+"burncontrol/*" = ["E402"]          # gi.require_version() va antes de importar gi.repository
+"tests/*" = ["E402", "E501", "D", "S101"]
+"tools/*" = ["E402", "E501", "D", "S101", "BLE001"]
+
+# Comprobación de tipos. Ejecutar: make types
+[tool.mypy]
+files = ["burncontrol"]
+check_untyped_defs = true
+ignore_missing_imports = true
